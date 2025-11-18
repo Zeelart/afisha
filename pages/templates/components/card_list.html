@@ -1,0 +1,150 @@
+<div class="category-container">
+    <div class="category__section">
+        <div class="category__header">
+            {% if category.id %}
+                <a href="{% url 'category-view' category.id %}" class="category__link">
+                    <h2 class="category__title">{{ category.name }}</h2>
+                    <svg class="category__icon" width="20" height="20" viewBox="0 0 24 24"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </a>
+            {% else %}
+                <h2 class="category__title">{{ section_title }}</h2>
+            {% endif %}
+        </div>
+        {% if show_description|default:false %}
+            <div class="category__description">
+                {{ category.description }}
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="preview__card-list">
+        {% for event in events %}
+            {% include './card.html' with event=event %}
+        {% empty %}
+            <div class="empty-state">
+                <svg class="empty-state__icon" width="48" height="48" viewBox="0 0 24 24"
+                     xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 12H8.01M12 12H12.01M16 12H16.01M21 12C21 16.418 16.97 20 12 20C10.46 20 9.01 19.656 7.74 19.051C7.499 18.935 7.379 18.877 7.274 18.844C7.175 18.813 7.089 18.796 6.984 18.783C6.872 18.768 6.75 18.768 6.506 18.768C6.264 18.768 6.143 18.768 6.032 18.792C5.929 18.814 5.845 18.842 5.749 18.886C5.646 18.933 5.553 18.997 5.367 19.125L4 20C4.5 18 5 16.5 5 15C5 13.5 4.5 12 4 10C3.5 8 4 6 5 4.5C6 3 7.5 2 9 2C10.5 2 11.5 3 12 4C12.5 3 13.5 2 15 2C16.5 2 18 3 19 4.5C20 6 20.5 8 20 10C19.5 12 19 13.5 19 15C19 16.5 19.5 18 20 20L18.633 19.125C18.447 18.997 18.354 18.933 18.251 18.886C18.155 18.842 18.071 18.814 17.968 18.792C17.857 18.768 17.736 18.768 17.494 18.768C17.25 18.768 17.128 18.768 17.016 18.783C16.911 18.796 16.825 18.813 16.726 18.844C16.621 18.877 16.501 18.935 16.26 19.051C14.99 19.656 13.54 20 12 20C7.03 20 3 16.418 3 12Z"
+                          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <p class="empty-state__text">В этой категории пока нет событий</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .category-container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: var(--spacing) 0;
+    }
+
+    .category__section {
+        background-color: var(--bg-primary);
+        border-radius: var(--radius);
+        padding: calc(var(--spacing) * 1.5);
+        margin-bottom: calc(var(--spacing) * 1.5);
+        box-shadow: 0 2px 8px var(--shadow);
+        border: 1px solid var(--border);
+        transition: box-shadow var(--transition);
+    }
+
+    .category__section:hover {
+        box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .category__header {
+        margin-bottom: calc(var(--spacing) / 2);
+        display: flex;
+        align-items: center;
+    }
+
+    .category__link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--text-primary);
+        transition: color var(--transition);
+    }
+
+    .category__link:hover {
+        color: var(--accent);
+    }
+
+    .category__title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin: 0;
+        color: var(--text-primary);
+    }
+
+    .category__icon {
+        transition: transform var(--transition);
+    }
+
+    .category__link:hover .category__icon {
+        transform: translateX(4px);
+    }
+
+    .category__description {
+        color: var(--text-secondary);
+        line-height: 1.5;
+        font-size: var(--font-base);
+    }
+
+    .preview__card-list {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+        gap: 25px;
+        justify-content: center;
+        align-items: stretch;
+        padding: 0 25px;
+    }
+
+    .empty-state {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: calc(var(--spacing) * 3) 0;
+        text-align: center;
+    }
+
+    .empty-state__icon {
+        color: var(--text-secondary);
+        margin-bottom: calc(var(--spacing) / 2);
+    }
+
+    .empty-state__text {
+        color: var(--text-secondary);
+        font-size: var(--font-base);
+        margin: 0;
+    }
+
+    /* Адаптивность для мобильных устройств */
+    @media (max-width: 768px) {
+        .preview__card-list {
+            grid-template-columns: 1fr;
+            padding: 0 15px;
+            gap: 20px;
+        }
+
+        .category__section {
+            padding: var(--spacing);
+            margin-bottom: var(--spacing);
+        }
+
+        .category__title {
+            font-size: 1.25rem;
+        }
+    }
+</style>

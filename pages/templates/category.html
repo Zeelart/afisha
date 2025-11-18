@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    <div class="category__section">
+        <div class="category__header">
+            {{ category.name }}
+        </div>
+        <div class="category__description">
+            {{ category.description }}
+        </div>
+    </div>
+    <div class="preview__card-list">
+        {% for event in events %}
+            {% include "components/card.html" with event=event %}
+        {% empty %}
+            <p>Пусто</p>
+        {% endfor %}
+    </div>
+
+    <style>
+        .preview__card-list {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+            gap: 25px;
+            justify-content: center;
+            align-items: center;
+            padding: 0 25px;
+        }
+    </style>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+
+
+{% block content %}
+    {% include 'components/card_list.html' with events=events section_title="Рекомендации" %}
+
+    {% for category, grouped_events in grouped_events.items %}
+        {% include 'components/card_list.html' with category=category events=grouped_events %}
+    {% endfor %}
+
+{% endblock content %}

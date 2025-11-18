@@ -1,0 +1,132 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="auth-page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <!-- Логотип -->
+                <div class="auth-card__logo">
+                    <img src="{% static 'images/logo.png' %}" alt="Логотип">
+                </div>
+
+                <!-- Заголовок -->
+                <div class="auth-card__header">
+                    <h1 class="auth-card__title">Регистрация</h1>
+                    <p class="auth-card__subtitle">Создайте аккаунт для продолжения</p>
+                </div>
+
+                <!-- Сообщения -->
+                {% if messages %}
+                    <div class="auth-messages">
+                        {% for message in messages %}
+                            <div class="auth-message auth-message--{{ message.tags }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Форма регистрации -->
+                <form method="POST" class="auth-form">
+                    {% csrf_token %}
+
+                    <div class="auth-form__group">
+                        <label for="{{ form.username.id_for_label }}" class="auth-form__label">
+                            Имя пользователя
+                        </label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                            <div class="auth-form__error">
+                                {{ form.username.errors.0 }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="auth-form__group">
+                        <label for="{{ form.email.id_for_label }}" class="auth-form__label">
+                            Email
+                        </label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                            <div class="auth-form__error">
+                                {{ form.email.errors.0 }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="auth-form__group">
+                        <label for="{{ form.password1.id_for_label }}" class="auth-form__label">
+                            Пароль
+                        </label>
+                        {{ form.password1 }}
+                        {% if form.password1.errors %}
+                            <div class="auth-form__error">
+                                {{ form.password1.errors.0 }}
+                            </div>
+                        {% endif %}
+                        <div class="auth-form__hint">
+                            Минимум 8 символов, не должен быть слишком простым
+                        </div>
+                    </div>
+
+                    <div class="auth-form__group">
+                        <label for="{{ form.password2.id_for_label }}" class="auth-form__label">
+                            Подтверждение пароля
+                        </label>
+                        {{ form.password2 }}
+                        {% if form.password2.errors %}
+                            <div class="auth-form__error">
+                                {{ form.password2.errors.0 }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Согласие -->
+                    <div class="auth-form__group">
+                        <label class="auth-checkbox">
+                            <input type="checkbox" required class="auth-checkbox__input">
+                            <span class="auth-checkbox__label">
+                            Я согласен с
+                            <a href="#" class="auth-link">условиями использования</a>
+                            и
+                            <a href="#" class="auth-link">политикой конфиденциальности</a>
+                        </span>
+                        </label>
+                    </div>
+
+                    <!-- Кнопка регистрации -->
+                    <button type="submit" class="btn btn--primary btn--full btn--large">
+                        Зарегистрироваться
+                    </button>
+
+                    <!-- Общие ошибки формы -->
+                    {% if form.non_field_errors %}
+                        <div class="auth-form__error auth-form__error--general">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+                </form>
+
+                <!-- Разделитель -->
+                <div class="auth-divider">
+                    <span>или</span>
+                </div>
+
+                <!-- Ссылка на вход -->
+                <div class="auth-card__footer">
+                    <p class="auth-card__text">
+                        Уже есть аккаунт?
+                        <a href="{% url 'login' %}" class="auth-link auth-link--primary">
+                            Войти
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

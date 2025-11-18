@@ -1,0 +1,430 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/event.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <!-- Hero секция с информацией о событии -->
+    <section class="event-hero">
+        <div class="event-hero__overlay"></div>
+        <div class="event-hero__background" style="background-image: url('{{ event.image.url }}');"></div>
+
+        <div class="event-hero__container">
+            <div class="event-hero__content">
+                <!-- Метаинформация -->
+                <div class="event-hero__meta">
+                    <span class="event-hero__category">{{ event.category.name }}</span>
+                    <span class="event-hero__separator">•</span>
+                    <span class="event-hero__age">{{ event.age_limit }}+</span>
+                </div>
+
+                <!-- Название -->
+                <h1 class="event-hero__title">{{ event.title }}</h1>
+
+                <!-- Дополнительная информация -->
+                <div class="event-hero__info">
+                    <div class="event-hero__info-item">
+                        <svg class="event-hero__icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                                  stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        {% with schedule.first as first_time %}
+                            <span>{{ first_time.start_at }} - {{ first_time.end_at }}</span>
+                        {% endwith %}
+                    </div>
+                    <span class="event-hero__separator">•</span>
+                    <div class="event-hero__info-item">
+                        <svg class="event-hero__icon" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                            <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                                  stroke="currentColor" stroke-width="2"/>
+                            <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                        <span>{{ event.address }}</span>
+                    </div>
+                </div>
+
+                <!-- Действия -->
+                <div class="event-hero__actions">
+                    <button class="btn btn--primary btn--large">
+                        Купить билеты
+                    </button>
+                    <button class="btn btn--secondary btn--icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                                  stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Рейтинг -->
+            <div class="event-hero__rating">
+                <div class="rating-badge">
+                    <div class="rating-badge__score">{{ event.rating }}</div>
+                    <div class="rating-badge__label">Рейтинг</div>
+                    <div class="rating-badge__details">
+                        {{ event.reviews_count }} оценок и {{ event.reviews_count }} отзывов
+                    </div>
+                </div>
+                <button class="btn btn--outline">
+                    Читать отзывы
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Основная информация -->
+    <section class="event-details">
+        <div class="event-details__container">
+            <div class="event-details__main">
+                <!-- О мероприятии -->
+                <div class="info-block">
+                    <h2 class="info-block__title">О мероприятии</h2>
+                    <div class="info-block__content">
+                        <p>{{ event.description }}</p>
+                    </div>
+                </div>
+
+                <!-- Важная информация -->
+                <div class="info-block">
+                    <h2 class="info-block__title">Важная информация</h2>
+                    <div class="info-block__grid">
+                        <div class="info-card">
+                            <svg class="info-card__icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor"
+                                      stroke-width="2"/>
+                            </svg>
+                            <div class="info-card__content">
+                                <div class="info-card__label">Продолжительность</div>
+                                <div class="info-card__value">{{ event.duration }} мин</div>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <svg class="info-card__icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                                      stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <div class="info-card__content">
+                                <div class="info-card__label">Возрастное ограничение</div>
+                                <div class="info-card__value">{{ event.age_limit }}+</div>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <svg class="info-card__icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+                                      stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <div class="info-card__content">
+                                <div class="info-card__label">Цена от</div>
+                                <div class="info-card__value">{{ event.price_from }} ₽</div>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <svg class="info-card__icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                                      stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <div class="info-card__content">
+                                <div class="info-card__label">Место проведения</div>
+                                <div class="info-card__value">{{ event.address }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Бронирование мест -->
+            <aside class="booking-sidebar">
+                <div class="booking-card">
+                    <h3 class="booking-card__title">Бронирование билетов</h3>
+
+                    {% if user.is_authenticated %}
+                        <!-- Форма бронирования для авторизованных -->
+                        <form method="POST" action="{% url 'book_seats' event.id %}" class="booking-form">
+                            {% csrf_token %}
+
+                            <!-- Скрытые поля для сохранения выбранных значений -->
+                            <input type="hidden" name="schedule" value="{{ selected_schedule_id }}"
+                                   id="hidden_schedule">
+                            <input type="hidden" name="seat_type" value="{{ selected_seat_type_id }}"
+                                   id="hidden_seat_type">
+
+                            <div class="booking-form__group">
+                                {{ booking_form.schedule.label_tag }}
+                                {{ booking_form.schedule }}
+                                {% if booking_form.schedule.errors %}
+                                    <div class="booking-form__error">{{ booking_form.schedule.errors }}</div>
+                                {% endif %}
+                            </div>
+
+                            {% if selected_schedule_id %}
+                                <div class="booking-form__group">
+                                    {{ booking_form.seat_type.label_tag }}
+                                    {{ booking_form.seat_type }}
+                                    {% if booking_form.seat_type.errors %}
+                                        <div class="booking-form__error">{{ booking_form.seat_type.errors }}</div>
+                                    {% endif %}
+                                </div>
+
+                                {% if selected_seat_type_id and seats_info.available_count %}
+                                    <div class="booking-form__group">
+                                        <label class="booking-form__label">Количество билетов</label>
+                                        <div class="quantity-selector">
+                                            <button type="button" class="quantity-selector__btn"
+                                                    onclick="decreaseQuantity()">−
+                                            </button>
+                                            {{ booking_form.quantity }}
+                                            <button type="button" class="quantity-selector__btn"
+                                                    onclick="increaseQuantity()">+
+                                            </button>
+                                        </div>
+                                        {% if booking_form.quantity.errors %}
+                                            <div class="booking-form__error">{{ booking_form.quantity.errors }}</div>
+                                        {% endif %}
+                                    </div>
+
+                                    <div class="booking-card__info">
+                                        <div class="booking-card__info-item">
+                                            <span class="booking-card__info-label">Доступно мест:</span>
+                                            <span class="booking-card__info-value">{{ seats_info.available_count }}</span>
+                                        </div>
+                                        <div class="booking-card__info-item">
+                                            <span class="booking-card__info-label">Цена за место:</span>
+                                            <span class="booking-card__info-value">{{ seats_info.price }} ₽</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="booking-card__total">
+                                        <span>Итого:</span>
+                                        <span class="booking-card__price"
+                                              id="total-price">{{ seats_info.price }} ₽</span>
+                                    </div>
+
+                                    <button type="submit" class="btn btn--primary btn--full">
+                                        Забронировать
+                                    </button>
+                                {% elif selected_seat_type_id %}
+                                    <div class="booking-card__message">
+                                        Для выбранной категории нет доступных мест
+                                    </div>
+                                {% else %}
+                                    <div class="booking-card__hint">
+                                        Выберите категорию места, чтобы продолжить
+                                    </div>
+                                {% endif %}
+                            {% else %}
+                                <div class="booking-card__hint">
+                                    Выберите дату и время, чтобы продолжить
+                                </div>
+                            {% endif %}
+
+                            <div class="booking-card__note">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                    <path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                          stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <span>Бронь действительна 15 минут</span>
+                            </div>
+                        </form>
+
+                        <script>
+                            const pricePerSeat = {{ seats_info.price|default:0 }};
+
+                            function updateTotal() {
+                                const quantity = parseInt(document.getElementById('id_quantity').value) || 1;
+                                const total = pricePerSeat * quantity;
+                                const totalElement = document.getElementById('total-price');
+                                if (totalElement) {
+                                    totalElement.textContent = total + ' ₽';
+                                }
+                            }
+
+                            function increaseQuantity() {
+                                const input = document.getElementById('id_quantity');
+                                const maxSeats = {{ seats_info.available_count|default:10 }};
+                                const currentValue = parseInt(input.value) || 1;
+                                if (currentValue < maxSeats) {
+                                    input.value = currentValue + 1;
+                                    updateTotal();
+                                }
+                            }
+
+                            function decreaseQuantity() {
+                                const input = document.getElementById('id_quantity');
+                                const currentValue = parseInt(input.value) || 1;
+                                if (currentValue > 1) {
+                                    input.value = currentValue - 1;
+                                    updateTotal();
+                                }
+                            }
+
+                            // Обновляем при изменении количества вручную
+                            const quantityInput = document.getElementById('id_quantity');
+                            if (quantityInput) {
+                                quantityInput.addEventListener('input', updateTotal);
+                            }
+
+                            // Автоматическая отправка формы при выборе расписания
+                            const scheduleSelect = document.getElementById('id_schedule');
+                            if (scheduleSelect) {
+                                scheduleSelect.addEventListener('change', function () {
+                                    const url = new URL(window.location.href);
+                                    url.searchParams.set('schedule', this.value);
+                                    url.searchParams.delete('seat_type'); // Удаляем старый выбор типа места
+                                    window.location.href = url.toString();
+                                });
+                            }
+
+                            // Автоматическая отправка формы при выборе типа места
+                            const seatTypeSelect = document.getElementById('id_seat_type');
+                            if (seatTypeSelect) {
+                                seatTypeSelect.addEventListener('change', function () {
+                                    const scheduleValue = document.getElementById('id_schedule').value;
+                                    const url = new URL(window.location.href);
+                                    url.searchParams.set('schedule', scheduleValue);
+                                    url.searchParams.set('seat_type', this.value);
+                                    window.location.href = url.toString();
+                                });
+                            }
+
+                            // Синхронизация скрытых полей перед отправкой формы
+                            const bookingForm = document.querySelector('.booking-form');
+                            if (bookingForm) {
+                                bookingForm.addEventListener('submit', function (e) {
+                                    const scheduleValue = document.getElementById('id_schedule').value;
+                                    const seatTypeValue = document.getElementById('id_seat_type').value;
+
+                                    document.getElementById('hidden_schedule').value = scheduleValue;
+                                    document.getElementById('hidden_seat_type').value = seatTypeValue;
+                                });
+                            }
+                        </script>
+                    {% else %}
+                        <!-- Заглушка для неавторизованных -->
+                        <div class="auth-placeholder">
+                            <svg class="auth-placeholder__icon" width="48" height="48" viewBox="0 0 24 24" fill="none">
+                                <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                                      stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                            <h4 class="auth-placeholder__title">Войдите, чтобы забронировать</h4>
+                            <p class="auth-placeholder__text">Для бронирования билетов необходимо авторизоваться</p>
+                            <a href="{% url 'login' %}" class="btn btn--primary btn--full">
+                                Войти
+                            </a>
+                            <a href="{% url 'register' %}" class="btn btn--outline btn--full">
+                                Зарегистрироваться
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="reviews">
+        <div class="reviews__container">
+            <div class="reviews__header">
+                <h2 class="reviews__title">Отзывы</h2>
+                {% if user.is_authenticated %}
+                    <button class="btn btn--primary">Оставить отзыв</button>
+                {% endif %}
+            </div>
+
+            {% if user.is_authenticated %}
+                <!-- Заглушка с отзывами -->
+                <div class="reviews-list">
+                    <div class="review-card">
+                        <div class="review-card__header">
+                            <div class="review-card__avatar">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                                    <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                                          stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="review-card__info">
+                                <div class="review-card__name">Анна Иванова</div>
+                                <div class="review-card__date">15 октября 2024</div>
+                            </div>
+                            <div class="review-card__rating">
+                                <span class="review-card__score">9.5</span>
+                            </div>
+                        </div>
+                        <div class="review-card__content">
+                            <p>Потрясающее мероприятие! Отличная организация, прекрасная атмосфера. Обязательно приду
+                                снова!</p>
+                        </div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-card__header">
+                            <div class="review-card__avatar">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                                    <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                                          stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="review-card__info">
+                                <div class="review-card__name">Дмитрий Петров</div>
+                                <div class="review-card__date">12 октября 2024</div>
+                            </div>
+                            <div class="review-card__rating">
+                                <span class="review-card__score">8.0</span>
+                            </div>
+                        </div>
+                        <div class="review-card__content">
+                            <p>Очень понравилось! Единственный минус - долгая очередь на входе. В остальном все
+                                супер.</p>
+                        </div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-card__header">
+                            <div class="review-card__avatar">
+                                <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                                    <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                                          stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="review-card__info">
+                                <div class="review-card__name">Елена Смирнова</div>
+                                <div class="review-card__date">10 октября 2024</div>
+                            </div>
+                            <div class="review-card__rating">
+                                <span class="review-card__score">10</span>
+                            </div>
+                        </div>
+                        <div class="review-card__content">
+                            <p>Превосходно! Впечатления остались самые положительные. Рекомендую всем!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn--outline reviews__load-more">
+                    Загрузить ещё отзывы
+                </button>
+            {% else %}
+                <!-- Заглушка для неавторизованных -->
+                <div class="auth-placeholder auth-placeholder--reviews">
+                    <svg class="auth-placeholder__icon" width="48" height="48" viewBox="0 0 24 24" fill="none">
+                        <path d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
+                              stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <h4 class="auth-placeholder__title">Войдите, чтобы увидеть отзывы</h4>
+                    <p class="auth-placeholder__text">Отзывы доступны только авторизованным пользователям</p>
+                    <a href="{% url 'login' %}" class="btn btn--primary">Войти</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+{% endblock %}

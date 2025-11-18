@@ -1,0 +1,137 @@
+/* ============================================
+   FOOTER
+   ============================================ */
+
+.footer {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+}
+
+.footer__container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: calc(var(--spacing) * 3) var(--spacing);
+}
+
+/* Основной контент */
+.footer__main {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: calc(var(--spacing) * 2);
+    margin-bottom: calc(var(--spacing) * 2);
+}
+
+.footer__title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing);
+}
+
+/* Списки */
+.footer__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer__link {
+    color: var(--text-secondary);
+    font-size: var(--font-small);
+    transition: var(--transition);
+}
+
+.footer__link:hover {
+    color: var(--accent);
+}
+
+/* Контактные ссылки */
+.footer__link--contact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer__icon {
+    color: var(--text-secondary);
+}
+
+/* Социальные сети */
+.footer__social {
+    display: flex;
+    gap: 8px;
+    margin-top: var(--spacing);
+}
+
+.footer__social-link {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text-secondary);
+    transition: var(--transition);
+}
+
+.footer__social-link:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+/* Разделитель */
+.footer__divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: var(--spacing);
+}
+
+/* Нижняя часть */
+.footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing);
+}
+
+.footer__copyright,
+.footer__legal-link {
+    color: var(--text-secondary);
+    font-size: var(--font-small);
+}
+
+.footer__legal {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.footer__legal-link:hover {
+    color: var(--accent);
+}
+
+.footer__separator {
+    color: var(--text-secondary);
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .footer__main {
+        grid-template-columns: 1fr;
+        gap: var(--spacing);
+    }
+
+    .footer__bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer__separator {
+        display: none;
+    }
+}

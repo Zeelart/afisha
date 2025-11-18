@@ -1,0 +1,295 @@
+/* ============================================
+   AUTH PAGES
+   ============================================ */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+    padding: var(--spacing);
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 480px;
+}
+
+/* Карточка авторизации */
+.auth-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 2);
+    padding: calc(var(--spacing) * 3);
+    box-shadow: 0 10px 40px var(--shadow);
+}
+
+.auth-card__logo {
+    text-align: center;
+    margin-bottom: calc(var(--spacing) * 2);
+}
+
+.auth-card__logo img {
+    height: 50px;
+    margin: 0 auto;
+}
+
+.auth-card__header {
+    text-align: center;
+    margin-bottom: calc(var(--spacing) * 2);
+}
+
+.auth-card__title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.auth-card__subtitle {
+    color: var(--text-secondary);
+    font-size: var(--font-small);
+}
+
+/* Сообщения */
+.auth-messages {
+    margin-bottom: calc(var(--spacing) * 1.5);
+}
+
+.auth-message {
+    padding: 12px var(--spacing);
+    border-radius: var(--radius);
+    font-size: var(--font-small);
+    margin-bottom: 8px;
+}
+
+.auth-message--success {
+    background: #d1fae5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+
+.auth-message--error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+.auth-message--info {
+    background: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+}
+
+/* Форма */
+.auth-form__group {
+    margin-bottom: calc(var(--spacing) * 1.5);
+}
+
+.auth-form__label {
+    display: block;
+    font-size: var(--font-small);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.auth-form__input {
+    width: 100%;
+    padding: 12px var(--spacing);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: var(--font-base);
+    transition: var(--transition);
+}
+
+.auth-form__input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--bg-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.auth-form__input::placeholder {
+    color: var(--text-secondary);
+}
+
+.auth-form__error {
+    margin-top: 8px;
+    font-size: var(--font-small);
+    color: #dc2626;
+}
+
+.auth-form__error--general {
+    margin-top: var(--spacing);
+    padding: 12px;
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    border-radius: var(--radius);
+}
+
+.auth-form__hint {
+    margin-top: 8px;
+    font-size: var(--font-small);
+    color: var(--text-secondary);
+}
+
+/* Опции формы */
+.auth-form__options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: calc(var(--spacing) * 1.5);
+}
+
+/* Чекбокс */
+.auth-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    font-size: var(--font-small);
+}
+
+.auth-checkbox__input {
+    margin-top: 2px;
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+}
+
+.auth-checkbox__label {
+    color: var(--text-secondary);
+}
+
+/* Ссылки */
+.auth-link {
+    color: var(--text-secondary);
+    font-size: var(--font-small);
+    transition: var(--transition);
+}
+
+.auth-link:hover {
+    color: var(--accent);
+}
+
+.auth-link--primary {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.auth-link--primary:hover {
+    color: var(--accent-hover);
+}
+
+/* Кнопки */
+.btn {
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: var(--font-base);
+}
+
+.btn--primary {
+    background: var(--accent);
+    color: white;
+    border: none;
+}
+
+.btn--primary:hover {
+    background: var(--accent-hover);
+}
+
+.btn--full {
+    width: 100%;
+}
+
+.btn--large {
+    padding: 14px 24px;
+    font-size: 16px;
+}
+
+/* Разделитель */
+.auth-divider {
+    position: relative;
+    text-align: center;
+    margin: calc(var(--spacing) * 2) 0;
+}
+
+.auth-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--border);
+}
+
+.auth-divider span {
+    position: relative;
+    display: inline-block;
+    padding: 0 var(--spacing);
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    font-size: var(--font-small);
+}
+
+/* Футер карточки */
+.auth-card__footer {
+    text-align: center;
+}
+
+.auth-card__text {
+    color: var(--text-secondary);
+    font-size: var(--font-small);
+}
+
+/* Адаптив */
+@media (max-width: 480px) {
+    .auth-card {
+        padding: calc(var(--spacing) * 2);
+    }
+
+    .auth-card__title {
+        font-size: 24px;
+    }
+
+    .auth-form__options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing);
+    }
+}
+
+/* Темная тема */
+[data-theme="dark"] .auth-page {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+[data-theme="dark"] .auth-message--success {
+    background: #064e3b;
+    color: #6ee7b7;
+    border-color: #065f46;
+}
+
+[data-theme="dark"] .auth-message--error {
+    background: #7f1d1d;
+    color: #fca5a5;
+    border-color: #991b1b;
+}
+
+[data-theme="dark"] .auth-message--info {
+    background: #1e3a8a;
+    color: #93c5fd;
+    border-color: #1e40af;
+}

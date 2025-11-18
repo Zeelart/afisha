@@ -1,0 +1,93 @@
+.preview__card {
+    width: 420px;
+    height: 200px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.card__bg {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+}
+
+.card__content {
+    margin-top: auto;
+}
+
+.card__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.7) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    color: white;
+}
+
+.name {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+
+.location {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.location::before {
+    content: "📍 ";
+}
+
+.card__favorite {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.card__favorite:hover {
+    background: white;
+    transform: scale(1.1);
+}
+
+.card__favorite svg {
+    width: 20px;
+    height: 20px;
+    fill: #e74c3c;
+    transition: all 0.3s ease;
+}
+
+.card__favorite:hover svg {
+    fill: #c0392b;
+    transform: scale(1.2);
+}
+
+.preview__card:hover .card__bg {
+    transform: scale(1.05);
+}
+
+.preview__card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
